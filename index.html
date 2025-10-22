@@ -1,0 +1,385 @@
+<div id="bib-pro-widget" style="max-width:1080px;margin:30px auto;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;">
+  <div style="border:1px solid #e6edf5;border-radius:14px;background:#ffffff;box-shadow:0 10px 25px rgba(41,128,185,0.08),0 2px 6px rgba(0,0,0,0.05);overflow:hidden;position:relative;">
+    <div style="padding:16px 18px;background:linear-gradient(135deg,#eaf4ff 0%,#f7fbff 100%);border-bottom:1px solid #e6edf5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <div style="margin:0;color:#1f2d3d;font-weight:700;font-size:18px;">Gestor de Bibliografía en Moodle profesional de BibTeX (.bib)</div>
+        <div style="font-size:13px;color:#5b6b7b;margin-top:4px;">In Pascal Veritas</div>
+    </div>
+      <button id="bib-help" type="button" style="border:1px solid #2980b9;background:#2980b9;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Ayuda</button>
+    </div>
+
+    <div style="padding:16px 18px;">
+      <div style="display:table;width:100%;table-layout:fixed;margin:0 -6px 8px -6px;">
+        <div id="bib-left" style="display:table-cell;vertical-align:top;padding:0 6px;width:42%;">
+          <div style="border:1px solid #e6edf5;border-radius:12px;padding:10px;margin-bottom:12px;background:#fbfdff;">
+            <div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">Importar desde URL (estilo <em>getbibtex</em>)</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <input id="bib-urlimport" type="text" placeholder="https://doi.org/10.1145/xxxx  |  https://arxiv.org/abs/xxxx  |  https://sitio.com/articulo"
+                     style="flex:1;min-width:240px;padding:10px 12px;border:1px solid #cfdae6;border-radius:10px;font-size:14px;background:#fff;">
+              <button id="bib-fetch" type="button" style="border:1px solid #1f6feb;background:#1f6feb;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Importar</button>
+              <label style="font-size:12px;color:#5b6b7b;margin-left:6px;"><input id="bib-auto-type" type="checkbox" checked style="margin-right:6px;">Detectar tipo</label>
+              <label style="font-size:12px;color:#5b6b7b;margin-left:6px;"><input id="bib-access-note" type="checkbox" checked style="margin-right:6px;">Nota [Accedido dd-mm-aaaa]</label>
+            </div>
+            <div id="bib-import-hint" style="font-size:12px;color:#66788a;margin-top:6px;">Admite DOI (Crossref), arXiv, PubMed/PMID, ISBN (OpenLibrary) y páginas genéricas (título/URL).</div>
+          </div>
+
+          <div style="display:flex;gap:6px;align-items:flex-end;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:220px;">
+              <div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">Tipo de entrada</div>
+              <select id="bib-type" style="width:100%;padding:10px 12px;border:1px solid #cfdae6;border-radius:10px;font-size:14px;background:#fff;">
+                <option value="article">article (revista)</option>
+                <option value="inproceedings">inproceedings (congreso)</option>
+                <option value="book">book (libro)</option>
+                <option value="inbook">inbook (capítulo en libro)</option>
+                <option value="incollection">incollection (capítulo en colección)</option>
+                <option value="techreport">techreport (informe técnico)</option>
+                <option value="phdthesis">phdthesis (tesis doctoral)</option>
+                <option value="mastersthesis">mastersthesis (TFM)</option>
+                <option value="misc" selected>misc / website</option>
+                <option value="software">software (biblatex)</option>
+              </select>
+            </div>
+            <div style="width:240px;max-width:100%;">
+              <div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">Clave (opcional)</div>
+              <input id="bib-key" type="text" placeholder="auto" style="width:100%;padding:10px 12px;border:1px solid #cfdae6;border-radius:10px;font-size:14px;background:#fff;">
+            </div>
+          </div>
+
+          <div id="bib-fields" style="display:block;"></div>
+
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;">
+            <button id="bib-generate" type="button" style="border:1px solid #2980b9;background:#2980b9;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Generar BibTeX</button>
+            <button id="bib-clear" type="button" style="border:1px solid #d1dbea;background:#f6f9fc;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Limpiar</button>
+            <button id="bib-add-collection" type="button" style="border:1px solid #0a58ca;background:#0a58ca;color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Añadir al recopilador</button>
+          </div>
+        </div>
+
+        <div id="bib-right" style="display:table-cell;vertical-align:top;padding:0 6px;width:58%;">
+          <div style="margin-bottom:10px;">
+            <div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">Vista previa</div>
+            <div style="border:1px dashed #cfd8e3;border-radius:10px;background:#fbfdff;padding:8px;">
+              <textarea id="bib-preview" style="width:100%;min-height:220px;border:0;outline:none;background:transparent;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.4;resize:vertical;"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+            <button id="bib-copy" type="button" style="border:1px solid #d1dbea;background:#f6f9fc;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Copiar</button>
+            <button id="bib-download" type="button" style="border:1px solid #d1dbea;background:#f6f9fc;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;">Descargar .bib</button>
+          </div>
+
+          <div style="height:1px;background:#eef2f7;margin:14px 0;"></div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <div style="font-size:12px;color:#5b6b7b;">Recopilador (.bib múltiple)</div>
+              <button id="bib-export-all" type="button" style="border:1px solid #0b8457;background:#0b8457;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;">Exportar TODO</button>
+            </div>
+            <div id="bib-collection" style="border:1px solid #e6edf5;border-radius:10px;background:#ffffff;padding:8px;max-height:220px;overflow:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bib-help-overlay" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.35);z-index:9998;"></div>
+  <div id="bib-help-panel" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,760px);background:#ffffff;border:1px solid #d6e4f0;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,0.15);padding:14px;z-index:9999;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+      <div style="font-weight:bold;color:#1f2d3d;">Cómo usar</div>
+      <button id="bib-help-close" type="button" style="border:1px solid #e0e0e0;background:#f8f9fa;border-radius:8px;padding:4px 8px;cursor:pointer;">Cerrar</button>
+    </div>
+    <div style="font-size:13px;color:#2c3e50;line-height:1.45;">
+      <ol style="margin:0 0 8px 18px;padding:0;">
+        <li>Importa con la URL (DOI, arXiv, PubMed, ISBN o web genérica) o rellena manualmente.</li>
+        <li>Elige el tipo, comprueba los campos marcados con * y pulsa <em>Generar BibTeX</em>.</li>
+        <li>“Nota [Accedido]” añade <code>note = {[Accessed dd-mm-aaaa]}</code> como en getbibtex; desmárcalo si prefieres <code>urldate</code>.</li>
+        <li>Descarga, copia o añade al recopilador para exportar un .bib con varias entradas.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+(function(){
+  var TYPE_DEFS={
+    article:{req:['title','author','journal','year'],opt:['volume','number','pages','month','doi','url','issn','note']},
+    inproceedings:{req:['title','author','booktitle','year'],opt:['editor','series','volume','number','pages','organization','publisher','address','month','doi','url','note']},
+    book:{req:['title','year','publisher'],altReq:[['author','editor']],opt:['volume','series','address','edition','month','isbn','doi','url','note']},
+    inbook:{req:['title','year','publisher'],altReq:[['author','editor']],opt:['chapter','pages','volume','number','series','type','address','edition','month','doi','url','note']},
+    incollection:{req:['title','author','booktitle','year'],opt:['editor','publisher','pages','series','volume','number','address','edition','month','doi','url','note']},
+    techreport:{req:['title','author','institution','year'],opt:['type','number','address','month','doi','url','note']},
+    phdthesis:{req:['title','author','school','year'],opt:['type','address','month','url','note']},
+    mastersthesis:{req:['title','author','school','year'],opt:['type','address','month','url','note']},
+    misc:{req:['title'],opt:['author','howpublished','year','month','note','url','urldate','doi']},
+    software:{req:['title','author','year'],opt:['version','date','organization','publisher','url','urldate','doi','note']}
+  };
+
+  var STATE={}; var COLLECTION=[];
+  function q(id){return document.getElementById(id);}
+  function val(id){var e=q(id); return e? (e.value||'').trim():'';}
+  function put(id,v){var e=q(id); if(e) e.value=(v==null?'':v);}
+  function input(label,id,ph,req){return '<div style="margin-bottom:10px;"><div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">'+label+(req?' *':'')+'</div><input id="'+id+'" type="text" placeholder="'+(ph||'')+'" style="width:100%;padding:10px 12px;border:1px solid #cfdae6;border-radius:10px;font-size:14px;background:#fff;"></div>'; }
+  function area(label,id,ph,req,minh){return '<div style="margin-bottom:10px;"><div style="font-size:12px;color:#5b6b7b;margin-bottom:6px;">'+label+(req?' *':'')+'</div><textarea id="'+id+'" placeholder="'+(ph||'')+'" style="width:100%;min-height:'+(minh||90)+'px;border:1px solid #cfdae6;border-radius:10px;padding:8px;background:#fff;font-size:13px;white-space:pre-wrap;resize:vertical;"></textarea></div>'; }
+  function row2(h1,h2){return '<div style="display:table;width:100%;table-layout:fixed;margin:0 -6px;"><div style="display:table-cell;vertical-align:top;padding:0 6px;">'+h1+'</div><div style="display:table-cell;vertical-align:top;padding:0 6px;">'+h2+'</div></div>';}
+  function saveState(){var ids=document.querySelectorAll('#bib-fields input,#bib-fields textarea'); ids.forEach(function(e){STATE[e.id]=e.value;});}
+  function loadState(){Object.keys(STATE).forEach(function(k){var e=q(k); if(e) e.value=STATE[k];});}
+
+  function renderFields(){
+    saveState();
+    var t=val('bib-type'); var F=TYPE_DEFS[t]; var H='';
+    H+=area('Autores (uno por línea)','f-author','Apellido, Nombre',false,72);
+    if(F.altReq) H+=area('Editores (uno por línea)','f-editor','Apellido, Nombre',false,60);
+    if(t==='misc') H+=input('Cómo se publicó (howpublished)','f-howpublished','\\url{https://...}',false);
+    H+=input('Título','f-title','Título del recurso',true);
+    if(t==='article') H+=input('Revista (journal)','f-journal','IEEE Access, Nature, ...',true);
+    if(t==='inproceedings'||t==='incollection') H+=input((t==='incollection'?'Libro/colección (booktitle)':'Actas (booktitle)'),'f-booktitle','Proceedings of ...',t!=='incollection');
+    if(t==='book'||t==='inbook'||t==='incollection') H+=input('Editorial (publisher)','f-publisher','Springer, Elsevier, ...',t==='book'||t==='inbook');
+    if(t==='techreport') H+=input('Institución','f-institution','Universidad/Empresa',true);
+    if(t==='phdthesis'||t==='mastersthesis') H+=input('Escuela/Universidad (school)','f-school','Universidad ...',true);
+    H+=row2(input('Año','f-year','2025',F.req.indexOf('year')>=0),input('Mes (jan,feb,...)','f-month','jan | feb | ...',false));
+    H+=row2(input('Volumen','f-volume','42',false),input('Número','f-number','3',false));
+    H+=row2(input('Páginas','f-pages','123-145',false),input('Edición','f-edition','2',false));
+    H+=row2(input('Capítulo','f-chapter','7',false),input('Serie','f-series','Lecture Notes in ...',false));
+    H+=row2(input('Dirección/ciudad','f-address','Madrid, ES',false),input('Organización','f-organization','ACM, IEEE...',false));
+    H+=row2(input('ISSN/ISBN','f-issn','',false),input('Tipo (tesis/reporte)','f-type','Ph.D. thesis / Technical Report',false));
+    H+=row2(input('DOI','f-doi','10.1145/xxxx',false),input('URL','f-url','https://...',false));
+    H+=row2(input('Fecha de acceso (urldate)','f-urldate','YYYY-MM-DD',false),input('Versión/fecha (software)','f-version','v1.2.3 / 2025-01-01',false));
+    H+=area('Nota','f-note','e.g., Dataset, extra info…',false,60);
+    q('bib-fields').innerHTML=H; loadState();
+  }
+
+  function monthTok(m){var x=(m||'').toLowerCase().trim(); var map={enero:'jan',febrero:'feb',marzo:'mar',abril:'apr',mayo:'may',junio:'jun',julio:'jul',agosto:'aug',septiembre:'sep',setiembre:'sep',octubre:'oct',noviembre:'nov',diciembre:'dec',jan:'jan',feb:'feb',mar:'mar',apr:'apr',may:'may',jun:'jun',jul:'jul',aug:'aug',sep:'sep',oct:'oct',nov:'nov',dec:'dec'}; if(map[x]) return map[x]; var n=parseInt(x,10); if(n>=1&&n<=12) return ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][n-1]; return x||''; }
+  function esc(s){ if(!s) return ''; return String(s).replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}').replace(/%/g,'\\%').replace(/#/g,'\\#').replace(/\$/g,'\\$').replace(/_/g,'\\_').replace(/&/g,'\\&'); }
+  function trimMulti(s){ return (s||'').replace(/\s+/g,' ').trim(); }
+  function parsePersons(text){ var lines=(text||'').split(/\n|;/).map(function(x){return trimMulti(x);}).filter(Boolean); var out=[]; for(var i=0;i<lines.length;i++){ var v=lines[i]; if(/et al\.?$/i.test(v)){ out.push(v); continue; } if(v.indexOf(',')>=0){ out.push(v); } else { var parts=v.split(' ').filter(Boolean); if(parts.length===1){ out.push(parts[0]); continue; } var last=parts.pop(); out.push(last+', '+parts.join(' ')); } } return out.join(' and '); }
+  function firstWordTitle(t){ t=trimMulti((t||'').replace(/[^\p{L}\p{N}\s]/gu,' ')); var w=t.split(' ').filter(Boolean); return (w[0]||'ref').toLowerCase(); }
+  function surname(auth){ if(!auth) return 'anon'; var f=auth.split(' and ')[0]; if(f.indexOf(',')>=0) return f.split(',')[0].toLowerCase().replace(/[^a-z0-9]/g,''); var p=f.split(' '); return (p[p.length-1]||'anon').toLowerCase().replace(/[^a-z0-9]/g,''); }
+  function autoKey(){ var a=parsePersons(val('f-author')); var y=val('f-year')||'0000'; var t=val('f-title'); return surname(a)+y+firstWordTitle(t); }
+  function addField(lines,key,val,opt){ if(!val){ if(opt) return; else return; } if(key==='month'){ lines.push('  month = '+monthTok(val)+','); return; } if(key==='url'){ lines.push('  url = {'+trimMulti(val)+'},'); return; } if(key==='urldate'){ lines.push('  urldate = {'+trimMulti(val)+'},'); return; } lines.push('  '+key+' = {'+esc(val)+'},'); }
+  function todayISO(){ return new Date().toISOString().slice(0,10); }
+  function todayDMY(){ var d=new Date(); var dd=('0'+d.getDate()).slice(-2), mm=('0'+(d.getMonth()+1)).slice(-2), yy=d.getFullYear(); return dd+'-'+mm+'-'+yy; }
+
+  function buildBib(){
+    var type=val('bib-type'), F=TYPE_DEFS[type];
+    var fields={
+      author:parsePersons(val('f-author')),
+      editor:parsePersons(val('f-editor')),
+      title:val('f-title'),
+      journal:val('f-journal'),
+      booktitle:val('f-booktitle'),
+      publisher:val('f-publisher'),
+      institution:val('f-institution'),
+      school:val('f-school'),
+      year:val('f-year'),
+      month:val('f-month'),
+      volume:val('f-volume'),
+      number:val('f-number'),
+      pages:val('f-pages'),
+      edition:val('f-edition'),
+      chapter:val('f-chapter'),
+      series:val('f-series'),
+      address:val('f-address'),
+      organization:val('f-organization'),
+      issn:val('f-issn'),
+      type:val('f-type'),
+      doi:val('f-doi'),
+      url:val('f-url'),
+      urldate:val('f-urldate'),
+      howpublished:val('f-howpublished'),
+      version:val('f-version'),
+      date:val('f-version'),
+      note:val('f-note')
+    };
+
+    var missing=[];
+    (F.req||[]).forEach(function(k){ if(!fields[k]) missing.push(k); });
+    if(F.altReq){ F.altReq.forEach(function(pair){ var ok=false; for(var i=0;i<pair.length;i++){ if(fields[pair[i]]) ok=true; } if(!ok) missing.push(pair.join(' / ')); }); }
+    if(missing.length){ alert('Faltan obligatorios: '+missing.join(', ')); return ''; }
+
+    var key=val('bib-key')||autoKey();
+    var out=['@'+type+'{'+key+','];
+    var order=['author','editor','title','journal','booktitle','publisher','institution','school','year','month','volume','number','series','edition','chapter','pages','address','organization','issn','type','version','date','doi','url','urldate','howpublished','note'];
+    for(var i=0;i<order.length;i++){
+      var k=order[i];
+      if(k==='howpublished' && type==='misc' && !fields[k] && fields.url){ addField(out,k,'\\url{'+fields.url+'}',true); }
+      else { addField(out,k,fields[k],true); }
+    }
+    if(type==='misc' && fields.url && !fields.urldate && !q('bib-access-note').checked){ addField(out,'urldate',todayISO(),true); }
+    if(type==='misc' && fields.url && q('bib-access-note').checked){
+      var noteExisting=fields.note? ('; '+fields.note):'';
+      out.push('  note = {[Accessed '+todayDMY()+']'+noteExisting+'}');
+    }else{
+      if(out[out.length-1].endsWith(',')) out[out.length-1]=out[out.length-1].replace(/,$/,'');
+    }
+    out.push('}');
+    return out.join('\n');
+  }
+
+  function setPreview(t){ q('bib-preview').value=t||''; }
+  function copyText(t){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ alert('Copiado.'); },function(){ legacy();}); } else { legacy(); } function legacy(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); alert('Copiado.'); }catch(e){ alert('No se pudo copiar.'); } document.body.removeChild(ta);} }
+  function downloadBib(name,content){ var blob=new Blob([content],{type:'text/x-bibtex;charset=utf-8;'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=(name||'reference')+'.bib'; a.style.display='none'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },0); }
+
+  function renderCollection(){
+    var box=q('bib-collection'); box.innerHTML='';
+    if(!COLLECTION.length){ box.innerHTML='<div style="font-size:12px;color:#66788a;">Vacío. Añade entradas con “Añadir al recopilador”.</div>'; return; }
+    for(var i=0;i<COLLECTION.length;i++){
+      (function(idx){
+        var it=COLLECTION[idx];
+        var row=document.createElement('div'); row.setAttribute('style','display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e6edf5;border-radius:8px;padding:8px;margin-bottom:6px;background:#fafcff;');
+        var left=document.createElement('div'); left.setAttribute('style','font-size:12px;color:#2c3e50;'); left.textContent=it.key+'  ·  @'+it.type;
+        var actions=document.createElement('div');
+        var b1=document.createElement('button'); b1.textContent='Ver'; b1.setAttribute('style','border:1px solid #d1dbea;background:#f6f9fc;border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;margin-right:4px;');
+        var b2=document.createElement('button'); b2.textContent='Descargar'; b2.setAttribute('style','border:1px solid #d1dbea;background:#f6f9fc;border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;margin-right:4px;');
+        var b3=document.createElement('button'); b3.textContent='✕'; b3.setAttribute('style','border:1px solid #dc3545;background:#dc3545;color:#fff;border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;');
+        b1.onclick=function(){ setPreview(it.text); };
+        b2.onclick=function(){ downloadBib(it.key,it.text); };
+        b3.onclick=function(){ COLLECTION.splice(idx,1); renderCollection(); };
+        actions.appendChild(b1); actions.appendChild(b2); actions.appendChild(b3);
+        row.appendChild(left); row.appendChild(actions); box.appendChild(row);
+      })(i);
+    }
+  }
+
+  function exportAll(){ if(!COLLECTION.length){ alert('No hay entradas.'); return; } downloadBib('bibliography', COLLECTION.map(function(e){return e.text;}).join('\n\n')); }
+
+  function generate(){ var bib=buildBib(); if(!bib) return; setPreview(bib); }
+  function addToCollection(){ var bib=buildBib(); if(!bib) return; var key=val('bib-key')||autoKey(); COLLECTION.push({key:key,type:val('bib-type'),text:bib}); renderCollection(); }
+  function clearForm(){ var inputs=document.querySelectorAll('#bib-fields input, #bib-fields textarea'); inputs.forEach(function(e){ e.value=''; }); q('bib-key').value=''; setPreview(''); }
+
+  function showHelp(){ q('bib-help-overlay').style.display='block'; q('bib-help-panel').style.display='block'; }
+  function hideHelp(){ q('bib-help-overlay').style.display='none'; q('bib-help-panel').style.display='none'; }
+
+  function responsiveApply(){
+    var w=window.innerWidth||document.documentElement.clientWidth||document.body.clientWidth;
+    var L=q('bib-left'), R=document.getElementById('bib-right'), grid=L.parentElement;
+    if(w<=900){ grid.style.display='block'; L.style.display='block'; L.style.width='100%'; L.style.marginBottom='12px'; R.style.display='block'; R.style.width='100%'; }
+    else { grid.style.display='table'; L.style.display='table-cell'; L.style.width='42%'; L.style.marginBottom='0'; R.style.display='table-cell'; R.style.width='58%'; }
+  }
+
+  function mapCRType(t){
+    if(t==='journal-article') return 'article';
+    if(t==='proceedings-article') return 'inproceedings';
+    if(t==='book-chapter') return 'incollection';
+    if(t==='book') return 'book';
+    if(t==='report') return 'techreport';
+    return 'misc';
+  }
+
+  function fillFromCrossref(m){
+    var typ=mapCRType(m.type||'');
+    if(q('bib-auto-type').checked){ put('bib-type', typ); renderFields(); }
+    var authors=(m.author||[]).map(function(a){ var fam=(a.family||'').trim(), giv=(a.given||'').trim(); return fam? (fam+', '+giv): (giv||''); }).join('\n');
+    put('f-author', authors);
+    put('f-title', (m.title && m.title[0])||'');
+    if(typ==='article') put('f-journal', (m['container-title']&&m['container-title'][0])||'');
+    if(typ==='inproceedings'||typ==='incollection') put('f-booktitle', (m['container-title']&&m['container-title'][0])||'');
+    var dp=(m.issued && m.issued['date-parts'] && m.issued['date-parts'][0])||[];
+    put('f-year', dp[0]||''); put('f-month', (dp[1]&&['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][Math.max(0,dp[1]-1)])||'');
+    put('f-volume', m.volume||''); put('f-number', m.issue||''); put('f-pages', m.page||'');
+    put('f-doi', (m.DOI||'')); put('f-url', (m.URL||'')); put('f-publisher',(m.publisher||''));
+    var issn=(m.ISSN||[])[0]||''; put('f-issn', issn);
+    setPreview(buildBib());
+  }
+
+  function fillFromArXiv(xml){
+    var x=new DOMParser().parseFromString(xml,'text/xml');
+    var entry=x.getElementsByTagName('entry')[0]; if(!entry){ alert('No encontrado en arXiv.'); return; }
+    var title=(entry.getElementsByTagName('title')[0]||{}).textContent||'';
+    var authors=[].map.call(entry.getElementsByTagName('author'),function(a){ return (a.getElementsByTagName('name')[0]||{}).textContent||''; }).join('\n');
+    var published=(entry.getElementsByTagName('published')[0]||{}).textContent||'';
+    var y=(published||'').slice(0,4), m=(published||'').slice(5,7); var month=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][parseInt(m,10)-1]||'';
+    if(q('bib-auto-type').checked){ put('bib-type','article'); renderFields(); }
+    put('f-title', title.trim()); put('f-author', authors);
+    put('f-year', y||''); put('f-month', month||'');
+    var link=''; var links=entry.getElementsByTagName('link'); for(var i=0;i<links.length;i++){ var rel=links[i].getAttribute('rel'); if(rel==='alternate'){ link=links[i].getAttribute('href'); break; } }
+    put('f-url', link||''); setPreview(buildBib());
+  }
+
+  function fillFromPubMed(js){
+    var keys=js && js.result ? Object.keys(js.result).filter(function(k){return k!=='uids';}) : [];
+    if(!keys.length){ alert('No encontrado en PubMed.'); return; }
+    var it=js.result[keys[0]];
+    if(q('bib-auto-type').checked){ put('bib-type','article'); renderFields(); }
+    put('f-title', it.title||'');
+    var authors=(it.authors||[]).map(function(a){ var last=a.lastname||''; var fore=a.forename||a.initials||''; return last? (last+', '+fore): (a.name||''); }).join('\n');
+    put('f-author', authors);
+    var y=(it.pubdate||'').match(/\d{4}/); put('f-year', y?y[0]:'');
+    put('f-journal', (it.fulljournalname||it.source||''));
+    put('f-pages', it.pages||'');
+    put('f-volume', it.volume||''); put('f-number', it.issue||'');
+    var doi=''; if(it.articleids){ for(var i=0;i<it.articleids.length;i++){ if(it.articleids[i].idtype==='doi'){ doi=it.articleids[i].value; break; } } }
+    put('f-doi', doi); if(doi) put('f-url','https://doi.org/'+doi);
+    setPreview(buildBib());
+  }
+
+  function fillFromOpenLibrary(json){
+    if(q('bib-auto-type').checked){ put('bib-type','book'); renderFields(); }
+    put('f-title', json.title || '');
+    var authors=(json.authors||[]).map(function(a){ return (a.name||''); }).join('\n'); put('f-author', authors);
+    put('f-year', (json.publish_date||'').match(/\d{4}/)? (json.publish_date.match(/\d{4}/)[0]) : '');
+    put('f-publisher', (json.publishers && json.publishers[0]) || '');
+    put('f-issn', (json.identifiers && (json.identifiers.isbn_10||json.identifiers.isbn_13||[])[0]) || '');
+    setPreview(buildBib());
+  }
+
+  function guessGeneric(url){
+    if(q('bib-auto-type').checked){ put('bib-type','misc'); renderFields(); }
+    fetch('https://r.jina.ai/'+url.replace(/^https?:\/\//,'https://'))
+      .then(function(r){ return r.text();})
+      .then(function(txt){
+        var firstLine=(txt||'').split('\n').filter(function(x){return x.trim();})[0]||'';
+        put('f-title', firstLine.slice(0,160));
+        put('f-url', url);
+        setPreview(buildBib());
+      })
+      .catch(function(){ put('f-title',''); put('f-url',url); setPreview(buildBib()); });
+  }
+
+  function importFromURL(){
+    var u=val('bib-urlimport'); if(!u){ alert('Introduce una URL.'); return; }
+    var mdoi=u.match(/10\.\d{4,9}\/[^\s"<>]+/i);
+    if(mdoi){
+      var doi=mdoi[0].replace(/[#?].*$/,'');
+      fetch('https://api.crossref.org/works/'+encodeURIComponent(doi)).then(function(r){return r.json();}).then(function(j){ if(j && j.message) fillFromCrossref(j.message); else alert('Crossref: sin datos.'); }).catch(function(){ alert('Error Crossref.'); });
+      return;
+    }
+    var marxiv=u.match(/arxiv\.org\/abs\/([^\s?#]+)/i);
+    if(marxiv){
+      var id=marxiv[1];
+      fetch('https://export.arxiv.org/api/query?id_list='+encodeURIComponent(id)).then(function(r){return r.text();}).then(fillFromArXiv).catch(function(){ alert('Error arXiv.'); });
+      return;
+    }
+    var mpm=u.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/i) || u.match(/pmid[:=]\s?(\d+)/i);
+    if(mpm){
+      var pmid=(mpm[1]||'').trim();
+      fetch('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id='+encodeURIComponent(pmid)+'&retmode=json').then(function(r){return r.json();}).then(fillFromPubMed).catch(function(){ alert('Error PubMed.'); });
+      return;
+    }
+    var misbn=u.match(/(?:isbn(?:=|:)\s*)?((?:97[89])?\d{9}[\dxX])/i);
+    if(misbn){
+      var isbn=misbn[1].replace(/[^0-9Xx]/g,'');
+      fetch('https://openlibrary.org/isbn/'+encodeURIComponent(isbn)+'.json').then(function(r){return r.json();}).then(fillFromOpenLibrary).catch(function(){ alert('Error OpenLibrary.'); });
+      return;
+    }
+    guessGeneric(u);
+  }
+
+  function bind(){
+    renderFields();
+    q('bib-type').onchange=renderFields;
+    q('bib-generate').onclick=generate;
+    q('bib-add-collection').onclick=addToCollection;
+    q('bib-clear').onclick=clearForm;
+    q('bib-copy').onclick=function(){ var t=val('bib-preview'); if(!t){ alert('No hay contenido.'); return;} copyText(t); };
+    q('bib-download').onclick=function(){ var t=val('bib-preview'); if(!t){ alert('No hay contenido.'); return;} var k=val('bib-key')||'reference'; downloadBib(k,t); };
+    q('bib-export-all').onclick=exportAll;
+    q('bib-help').onclick=function(){ showHelp(); };
+    q('bib-help-close').onclick=function(){ hideHelp(); };
+    q('bib-help-overlay').onclick=function(){ hideHelp(); };
+    q('bib-fetch').onclick=importFromURL;
+    q('bib-urlimport').addEventListener('keypress',function(e){ var k=e.keyCode||e.which; if(k===13){ e.preventDefault(); importFromURL(); }});
+    responsiveApply(); window.addEventListener('resize', responsiveApply);
+  }
+
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', bind); } else { bind(); }
+})();
+</script>
